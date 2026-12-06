@@ -1,4 +1,4 @@
-"""Map query snRNA-seq (rat cortex) onto the FINAL reference with scArches (scANVI surgery).
+"""Map query snRNA-seq (rat cortex) onto the final reference with scArches (scANVI surgery).
 Usage: python map_query.py <query.h5ad (raw counts, any rat Ensembl build)> <out_prefix> <batch_col>"""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from config import ROOT  # data root, see config.py
 import sys,re,warnings,numpy as np,pandas as pd,anndata as ad,scanpy as sc,scvi,torch,scipy.sparse as sp

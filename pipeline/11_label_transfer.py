@@ -1,4 +1,4 @@
-"""Cross-species label transfer v2: Allen mouse CTX+HPF 10x taxonomy (Yao 2021) -> clean rat reference.
+"""Cross-species label transfer: Allen mouse CTX+HPF 10x taxonomy (Yao 2021) -> clean rat reference.
 Confidence = agreement among the 30 nearest mouse cells in the joint scANVI latent space."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from config import ROOT  # data root, see config.py
 import sys,warnings,numpy as np,pandas as pd,anndata as ad,scanpy as sc,scvi,torch,scipy.sparse as sp
