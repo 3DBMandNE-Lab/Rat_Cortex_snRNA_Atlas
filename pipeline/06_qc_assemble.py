@@ -1,4 +1,4 @@
-"""Uniform QC per sample, scrublet doublets, assemble reference on the shared gene set."""
+"""Uniform QC per sample and assembly of the reference on the shared gene set (doublets are removed by SOLO in the next step)."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from config import ROOT  # data root, see config.py
 import glob,os,warnings,numpy as np,pandas as pd,anndata as ad,scanpy as sc,scipy.sparse as sp
 warnings.filterwarnings('ignore'); sc.settings.verbosity=0
@@ -24,10 +24,9 @@ for f in files:
     hi=np.quantile(a.obs.total_counts[k],0.995) if k.sum() else np.inf
     k&=a.obs.total_counts<=hi
     a=a[k.values].copy(); n1=a.n_obs
-    try:
-        sc.pp.scrublet(a,random_state=0); a.obs['doublet']=a.obs['predicted_doublet'].astype(bool)
-    except Exception as e:
-        print('scrublet failed',sid,e); a.obs['doublet_score']=np.nan; a.obs['doublet']=False
+    # Doublets are called with SOLO in the next step. Scrublet did not run when the deposited atlas was built
+    # (doublet_score is empty for every nucleus), so it is not applied here; this reproduces the deposited atlas.
+    a.obs['doublet_score']=np.nan; a.obs['doublet']=False
     nd=int(a.obs.doublet.sum()); a=a[~a.obs.doublet.values].copy()
     a=a[:,genes].copy()
     st=a.obs.study.iloc[0]
