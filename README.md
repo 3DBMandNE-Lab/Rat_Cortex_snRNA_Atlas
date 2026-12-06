@@ -7,6 +7,31 @@ Code that builds the adult rat cortex single-nucleus reference atlas: 145,128 nu
 
 You do not need this repository to use the atlas. Download it from Zenodo; the Zenodo README shows how to map new data onto it. This repository documents how the atlas was made and lets it be rebuilt.
 
+## The atlas at a glance
+
+The 22 subclasses form separate populations, and nuclei from all nine studies mix within each of them.
+
+| Subclasses | Source study |
+|---|---|
+| ![Atlas UMAP by subclass](figures/G_umap_subclass.png) | ![Atlas UMAP by study](figures/J_umap_study.png) |
+
+Canonical markers each mark their own population:
+
+![Canonical markers on the UMAP](figures/H_marker_umaps.png)
+
+Markers found from the data, two per subclass. For each subclass, these are the genes detected there and most rarely elsewhere (Wilcoxon test, then ranked by specificity):
+
+![Marker dot plot](figures/I_marker_dotplot.png)
+
+### Robustness
+
+- `figures/B_umap_by_study.png`: each study highlighted on the shared map; every study spans the shared cell-type space.
+- `figures/C_subclass_by_study.png`: nuclei per subclass and study; most subclasses are supported by every study.
+- `figures/D_integration_metrics.png`: study mixing within each subclass and label coherence among neighbours.
+- `figures/E_author_label_agreement.png`: agreement with an independent annotation by the authors of GSE267559.
+
+The figures are drawn by `pipeline/14_figures_reference.py` (A–F) and `pipeline/15_atlas_overview.py` (G–J).
+
 ## Pipeline
 
 Scripts in `pipeline/` run in numbered order. Every script reads and writes below one data root, which is `./work` by default; set `RAT_ATLAS_ROOT` to change it (see `pipeline/config.py`).
@@ -26,7 +51,8 @@ Scripts in `pipeline/` run in numbered order. Every script reads and writes belo
 | 11 | `11_label_transfer.py` | Transfers labels from the Allen mouse cortex taxonomy through one-to-one orthologs (joint scVI/scANVI) | `reference/rat_cortex_adult_sn_clean_labeled_v2.h5ad`, cluster consensus tables |
 | 12 | `12_final_reference.py` | Cluster-consensus labels, final rat-only scVI/scANVI model | `reference/FINAL_rat_cortex_adult_sn_reference.h5ad`, `reference/FINAL_scanvi_rat_cortex/` |
 | 13 | `13_map_query.py` | Maps a query dataset onto the atlas (scANVI surgery) | `<out>_mapped.h5ad` |
-| 14 | `14_figures_reference.py` | Robustness figures for the atlas | `figures/` |
+| 14 | `14_figures_reference.py` | Robustness figures for the atlas | `figures/` (A–F) |
+| 15 | `15_atlas_overview.py` | Overview: UMAP by subclass and study, markers on the UMAP, marker dot plot | `figures/` (G–J) |
 
 `ncbi.py` and `parse_soft.py` are helpers for steps 1–2.
 
