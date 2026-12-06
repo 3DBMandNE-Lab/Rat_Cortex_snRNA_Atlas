@@ -1,0 +1,69 @@
+tier	GSE	GSM	title	region	characteristics	note	n_files
+A	GSE253358	GSM8019237	saline,replicate 1, snRNA-seq	orbitofrontal cortex	tissue: Orbitofrontal cortex; strain: Sprague-Dawley; cell type: Brain cells; treatment: saline		3
+A	GSE268359	GSM8290090	saline, replicate 1, snRNA-seq	orbitofrontal cortex	tissue: Orbitofrontal cortex; cell line: wild-type; cell type: Brain cells; strain: Sprague-Dawley; Sex: male; treatment: saline for 7 days		3
+A	GSE268359	GSM8290091	saline, replicate 2, snRNA-seq	orbitofrontal cortex	tissue: Orbitofrontal cortex; cell line: wild-type; cell type: Brain cells; strain: Sprague-Dawley; Sex: male; treatment: saline for 7 days		3
+A	GSE253672	GSM8025490	CT_1_L	cortex	tissue: cortex; treatment: Sham	sham-operated (no stimulation)	1
+A	GSE253672	GSM8025494	CT_7_R	cortex	tissue: cortex; treatment: Sham	sham-operated (no stimulation)	1
+A	GSE262970	GSM8182337	Adult Auditory Cortex	auditory cortex	tissue: Auditory Cortex; genotype: WT; treatment: No treatment	naive adult	3
+A	GSE213978	GSM6597266	SCI-sham-1, replicate 1, sNuc-Seq	motor cortex	tissue: Cerebral cortex; strain: Sprague-Dawley; time point: sham; age: 8-10 weeks old	sham surgery (laminectomy, no SCI)	3
+A	GSE213978	GSM6597267	SCI-sham-2, replicate 2, sNuc-Seq	motor cortex	tissue: Cerebral cortex; strain: Sprague-Dawley; time point: sham; age: 8-10 weeks old	sham surgery (laminectomy, no SCI)	3
+A	GSE213978	GSM6597268	SCI-sham-3, replicate 3, sNuc-Seq	motor cortex	tissue: Cerebral cortex; strain: Sprague-Dawley; time point: sham; age: 8-10 weeks old	sham surgery (laminectomy, no SCI)	3
+A	GSE331164	GSM9740639	Sample 1, Rat S1, WT	S1 cortex (developing)	tissue: S1 cortex; strain: LEH; age: P9; genotype: WT; Sex: Male	WT littermates of Fmr1 KO	3
+A	GSE331164	GSM9740640	Sample 2, Rat S1, WT	S1 cortex (developing)	tissue: S1 cortex; strain: LEH; age: P9; genotype: WT; Sex: Male	WT littermates of Fmr1 KO	3
+A	GSE331164	GSM9740644	Sample 6, Rat S1, WT	S1 cortex (developing)	tissue: S1 cortex; strain: LEH; age: P9; genotype: WT; Sex: Male	WT littermates of Fmr1 KO	3
+A	GSE287210	GSM8741361	Rat embryonic cortical cells at E14	embryonic cerebral cortex E14/E16/E18	tissue: Cerebral cortex; genotype: wildtype	untreated developmental	3
+A	GSE287210	GSM8741362	Rat embryonic cortical cells at E16	embryonic cerebral cortex E14/E16/E18	tissue: Cerebral cortex; genotype: wildtype	untreated developmental	3
+A	GSE287210	GSM8741363	Rat embryonic cortical cells at E18	embryonic cerebral cortex E14/E16/E18	tissue: Cerebral cortex; genotype: wildtype	untreated developmental	3
+A	GSE346845	GSM10041487	control	prefrontal cortex	tissue: prefrontal cortex; cell line: tissue; cell type: mixed cell population; genotype: wild type; treatment: control; batch: 1	"pooled 3 rats; non-stressed control (""sham"" group = CRS, excluded)"	3
+A	GSE303115	GSM9118171	Rat, rep1, snRNA	cortex	tissue: cortex	multiome; take RNA only	1
+A	GSE303115	GSM9118172	Rat, rep2, snRNA	cortex	tissue: cortex	multiome; take RNA only	1
+A*	GSE185538	GSM5617891	snRNA-seq female control	cortex+hippocampus P7	strain: Sprague-Dawley; treatment: dam exposed to regular air; tissue: cortex and hippocampus; age: P7; Sex: female	air-exposed dams; cortex & hippocampus pooled	3
+A*	GSE185538	GSM5617893	snRNA-seq male control	cortex+hippocampus P7	strain: Sprague-Dawley; treatment: dam exposed to regular air; tissue: cortex and hippocampus; age: P7; Sex: female	air-exposed dams; cortex & hippocampus pooled	3
+B	GSE250245	GSM7976206	Sham_L	brain (hemisphere)	tissue: brain; age: 12 weeks old; Sex: male; genotype: WT	sham MCAO surgery	3
+B	GSE250245	GSM7976207	Sham_R	brain (hemisphere)	tissue: brain; age: 12 weeks old; Sex: male; genotype: WT	sham MCAO surgery	3
+B	GSE262987	GSM8182735	NC_01	cerebral hemisphere	tissue: Cerebral hemisphere; treatment: Negative control		3
+B	GSE262987	GSM8182736	NC_02	cerebral hemisphere	tissue: Cerebral hemisphere; treatment: Negative control		3
+B	GSE262987	GSM8182737	NC_03	cerebral hemisphere	tissue: Cerebral hemisphere; treatment: Negative control		3
+B	GSE199558	GSM5975195	right hemisphere tissures of Sham rat	right hemisphere	strain: Sprague Dawley; tissue: brain; treatment: untreated		1
+B	GSE281830	GSM8630741	S, sc-RNA and sn-RNA seq	brain	tissue: brain; cell type: brain tissues; treatment: none		3
+B	GSE273044	GSM8417590	Sham_3h, scRNA-seq	brain (neonatal)	tissue: brain; cell type: all cells; treatment: sham; time: 3h	sham HIE at 3h/2d/7d	2
+B	GSE273044	GSM8417592	Sham_2d, scRNA-seq	brain (neonatal)	tissue: brain; cell type: all cells; treatment: sham; time: 2d	sham HIE at 3h/2d/7d	2
+B	GSE273044	GSM8417594	Sham_7d, scRNA-seq	brain (neonatal)	tissue: brain; cell type: all cells; treatment: sham; time: 7d	sham HIE at 3h/2d/7d	2
+B	GSE345807	GSM10016725	rat brain, sham-operated, day 21, biological replicate 1	brain	tissue: brain; genotype: WT; treatment: Sham		3
+B	GSE345807	GSM10016726	rat brain, sham-operated, day 21, biological replicate 2	brain	tissue: brain; genotype: WT; treatment: Sham		3
+B	GSE302024	GSM9094352	23047FL-35-05-01, snRNA-seq	brain (neonatal)	tissue: brain; strain: Sprague Dawley; genotype: Wildtype; treatment: Control	IVH study controls	1
+B	GSE302024	GSM9094353	23047FL-35-06-01, snRNA-seq	brain (neonatal)	tissue: brain; strain: Sprague Dawley; genotype: Wildtype; treatment: Control	IVH study controls	1
+B	GSE302024	GSM9094356	23047FL-37-01-03, snRNA-seq	brain (neonatal)	tissue: brain; strain: Sprague Dawley; genotype: Wildtype; treatment: Control	IVH study controls	1
+B	GSE302024	GSM9094357	23047FL-37-01-04, snRNA-seq	brain (neonatal)	tissue: brain; strain: Sprague Dawley; genotype: Wildtype; treatment: Control	IVH study controls	1
+B	GSE302024	GSM9094358	23047FL-37-01-05, snRNA-seq	brain (neonatal)	tissue: brain; strain: Sprague Dawley; genotype: Wildtype; treatment: Control	IVH study controls	1
+B	GSE302024	GSM9094365	23047FL-37-01-12, snRNA-seq	brain (neonatal)	tissue: brain; strain: Sprague Dawley; genotype: Wildtype; treatment: Control	IVH study controls	1
+B	GSE302024	GSM9094366	23047FL-37-01-13, snRNA-seq	brain (neonatal)	tissue: brain; strain: Sprague Dawley; genotype: Wildtype; treatment: Control	IVH study controls	1
+B	GSE302024	GSM9094367	23047FL-37-01-14, snRNA-seq	brain (neonatal)	tissue: brain; strain: Sprague Dawley; genotype: Wildtype; treatment: Control	IVH study controls	1
+B	GSE302024	GSM9094369	23047FL-37-01-16, snRNA-seq	brain (neonatal)	tissue: brain; strain: Sprague Dawley; genotype: Wildtype; treatment: Control	IVH study controls	1
+B	GSE302024	GSM9094371	23047FL-37-01-18, snRNA-seq	brain (neonatal)	tissue: brain; strain: Sprague Dawley; genotype: Wildtype; treatment: Control	IVH study controls	1
+B	GSE302024	GSM9094373	23047FL-37-01-20, snRNA-seq	brain (neonatal)	tissue: brain; strain: Sprague Dawley; genotype: Wildtype; treatment: Control	IVH study controls	1
+B	GSE302024	GSM9094374	23047FL-37-01-21, snRNA-seq	brain (neonatal)	tissue: brain; strain: Sprague Dawley; genotype: Wildtype; treatment: Control	IVH study controls	1
+B	GSE302024	GSM9094375	23047FL-37-01-22, snRNA-seq	brain (neonatal)	tissue: brain; strain: Sprague Dawley; genotype: Wildtype; treatment: Control	IVH study controls	1
+B	GSE302024	GSM9094379	23047FL-37-01-26, snRNA-seq	brain (neonatal)	tissue: brain; strain: Sprague Dawley; genotype: Wildtype; treatment: Control	IVH study controls	1
+B	GSE302024	GSM9094380	23047FL-37-01-27, snRNA-seq	brain (neonatal)	tissue: brain; strain: Sprague Dawley; genotype: Wildtype; treatment: Control	IVH study controls	1
+B	GSE302024	GSM9094381	23047FL-37-01-28, snRNA-seq	brain (neonatal)	tissue: brain; strain: Sprague Dawley; genotype: Wildtype; treatment: Control	IVH study controls	1
+B	GSE236114	GSM7518449	RN_brain_Saline	whole brain	tissue: brain; genotype: WT; strain: Crl:CD(SD) (Charles River); Sex: Female; age: 12 weeks old; treatment: Saline		3
+B	GSE137869	GSM4331852	Brain-M-Y	brain	Stage: Y-AL; tissue: Brain	ad-libitum Young & Old; CR excluded	3
+B	GSE137869	GSM4331853	Brain-M-O	brain	Stage: O-AL; tissue: Brain	ad-libitum Young & Old; CR excluded	3
+B	GSE137869	GSM4331855	Brain-F-Y	brain	Stage: Y-AL; tissue: Brain	ad-libitum Young & Old; CR excluded	3
+B	GSE137869	GSM4331856	Brain-F-O	brain	Stage: O-AL; tissue: Brain	ad-libitum Young & Old; CR excluded	3
+B	GSE152126	GSM4603500	WT rat	forebrain P0	strain: Sprague-Dawley; genotype: wild type; tissue: forebrain		1
+C	GSE56638	GSM1689920	Rn_CTX_1	E18 cortex pyramidal neurons (Smart-seq, 8 cells)	strain: Sprague-Dawley; developmental stage: embryonic day 18; tissue: Cortex; cell type: Pyramidal neuron	possibly cultured neurons — verify	1
+C	GSE56638	GSM1689921	Rn_CTX_2	E18 cortex pyramidal neurons (Smart-seq, 8 cells)	strain: Sprague-Dawley; developmental stage: embryonic day 18; tissue: Cortex; cell type: Pyramidal neuron	possibly cultured neurons — verify	1
+C	GSE56638	GSM1689922	Rn_CTX_3	E18 cortex pyramidal neurons (Smart-seq, 8 cells)	strain: Sprague-Dawley; developmental stage: embryonic day 18; tissue: Cortex; cell type: Pyramidal neuron	possibly cultured neurons — verify	1
+C	GSE56638	GSM1689923	Rn_CTX_4	E18 cortex pyramidal neurons (Smart-seq, 8 cells)	strain: Sprague-Dawley; developmental stage: embryonic day 18; tissue: Cortex; cell type: Pyramidal neuron	possibly cultured neurons — verify	1
+C	GSE56638	GSM1689924	Rn_CTX_5	E18 cortex pyramidal neurons (Smart-seq, 8 cells)	strain: Sprague-Dawley; developmental stage: embryonic day 18; tissue: Cortex; cell type: Pyramidal neuron	possibly cultured neurons — verify	1
+C	GSE56638	GSM1689925	Rn_CTX_6	E18 cortex pyramidal neurons (Smart-seq, 8 cells)	strain: Sprague-Dawley; developmental stage: embryonic day 18; tissue: Cortex; cell type: Pyramidal neuron	possibly cultured neurons — verify	1
+C	GSE56638	GSM1689926	Rn_CTX_7	E18 cortex pyramidal neurons (Smart-seq, 8 cells)	strain: Sprague-Dawley; developmental stage: embryonic day 18; tissue: Cortex; cell type: Pyramidal neuron	possibly cultured neurons — verify	1
+C	GSE56638	GSM1689927	Rn_CTX_8	E18 cortex pyramidal neurons (Smart-seq, 8 cells)	strain: Sprague-Dawley; developmental stage: embryonic day 18; tissue: Cortex; cell type: Pyramidal neuron	possibly cultured neurons — verify	1
+A	GSE267559	SERIES	The acute stress response is mediated by prefrontal 5α-reductase 2 in males via 	prefrontal cortex		wild type; treatment: control (4 rats)	2
+A	GSE272895	SERIES	Profiling the rat cortical single-cell transcriptome reveals the potential mecha	frontal cortex		CON (5 rats)	3
+A	GSE324451	SERIES	Elovanoid neuroprotection targets cell transcriptomics and proteomics to sustain	cortex		sham (2 rats), RNA only	5
+A	GSE269902	SERIES	Conservation and alteration of mammalian striatal interneurons	E18 cortex		rat matrix contains E18 cortex + striatum	21
+A?	GSE292745	SERIES	Induction of hemodynamic traveling waves by glial-driven vasomotion in a rat mod	visual cortex		Parse pool of CTL_1,CTL_2 + LPS; needs barcode->sample split	1
+A?	GSE280559	SERIES	Paired-Tag single-cell joint profiling of H3K27me3-H3K4me1 and transcriptome rev	P7 prefrontal cortex		Paired-Tag; control vs e-cig labels must come from h5ad	3
