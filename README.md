@@ -13,6 +13,10 @@ The 22 subclasses form separate populations, and nuclei from all nine studies mi
 
 ![Atlas UMAP by subclass and by source study](figures/K_umap_subclass_study.png)
 
+## Map your own data
+
+[`notebooks/map_your_data.ipynb`](notebooks/map_your_data.ipynb) labels rat cortex single-nucleus data with the atlas subclasses. It downloads the atlas and its scANVI model from Zenodo, harmonises gene IDs, maps the query by scArches surgery and reports, for every nucleus, the transferred label, its agreement with the 30 nearest atlas nuclei and its distance from the atlas (novelty). The worked example maps 4,000 nuclei of the implant study and compares the result with the published labels; it runs in under a minute on a laptop once the files are downloaded (about 2.7 GB). Set `RAT_ATLAS_DATA` to keep the downloads elsewhere than `data/`. Running it needs `jupyterlab` in addition to `environment.yml` (`conda install -c conda-forge jupyterlab`).
+
 ## Pipeline
 
 Scripts in `pipeline/` run in numbered order. Every script reads and writes below one data root, which is `./work` by default; set `RAT_ATLAS_ROOT` to change it (see `pipeline/config.py`).
@@ -68,6 +72,7 @@ Not produced by the pipeline:
 
 - **GEO SOFT files** for each series, as `catalog/geo_soft/<GSE>.txt`. They are public and are fetched from GEO for each accession in `02_build_manifest.py`.
 - **Ensembl rat gene tables** for releases 104, 105, 113 and 116 (`resources/genes_*.tsv`: gene ID, symbol, biotype, chromosome).
+- **Gene ID crosswalks** from Ensembl 104 and 116 to 113 (`resources/crosswalk_Ens*_to_Ens113.tsv`). These are written by `05_harmonize_genes.py` and included so that the notebook runs without the pipeline.
 - **Rat–mouse one-to-one orthologs** (`resources/rat_mouse_1to1.tsv`), derived from the MGI homology report `HOM_AllOrganism.rpt`.
 - **The Allen mouse isocortex and hippocampal formation 10x dataset** (Yao et al., 2021) as an AnnData at `ref/mouse_CTXHPF/Yao2021_CTX_HPF_10x.h5ad`, with `obs` columns `subclass_label`, `class_label` and `donor_id`.
 
