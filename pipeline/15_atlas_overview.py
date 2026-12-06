@@ -3,6 +3,7 @@ import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); 
 import warnings, numpy as np, pandas as pd, anndata as ad, scanpy as sc, scipy.sparse as sp, matplotlib as mpl
 mpl.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
+from prettyumap import extent_of, render_categories, outline_categories, label_categories, render_feature, axis_key
 warnings.filterwarnings('ignore'); rng = np.random.default_rng(0)
 OUT = os.environ.get('ATLAS_FIG_DIR', os.path.join(ROOT, 'figures')); os.makedirs(OUT, exist_ok=True)
 mpl.rcParams.update({'font.family': 'sans-serif', 'font.sans-serif': ['Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'], 'font.size': 7,
@@ -20,7 +21,7 @@ PAL = {'L2/3 IT': '#9dc8f7', 'L2/3 IT ENTl': '#6fa9e8', 'L4/5 IT': '#519ced', 'L
        'L5 ET': '#00b894', 'L5/6 NP': '#8fdcc9', 'L6 CT': '#007a63', 'L6b': '#00483a', 'Pvalb': '#f47230', 'Sst': '#ec4647', 'Sst Chodl': '#b8323a',
        'Vip/Sncg': '#ee7fac', 'Lamp5': '#f2a600', 'Astro': '#8e6bd8', 'Oligo': '#6b7480', 'OPC': '#b39ddb', 'Microglia/PVM': '#c0622d',
        'Endo': '#d4a373', 'SMC-Peri': '#a1887f', 'VLMC': '#5d4037'}
-o = rng.permutation(len(U)); ext = (U[:, 0].min(), U[:, 0].max(), U[:, 1].min(), U[:, 1].max())
+o = rng.permutation(len(U)); ext = (U[:, 0].min(), U[:, 0].max(), U[:, 1].min(), U[:, 1].max()); EXT = extent_of(U)
 def base(ax):
     ax.set_xlim(ext[0] - .5, ext[1] + .5); ax.set_ylim(ext[2] - .5, ext[3] + .5); ax.set_aspect('equal'); ax.axis('off')
 # ---- 1: UMAP by subclass
@@ -38,8 +39,7 @@ MK = [(g, l) for g, l in MK if g in s2i]
 CM = LinearSegmentedColormap.from_list('m', ['#e9ecf1', '#9ec3ee', '#2f6fd0', '#0b2d6b'])
 nc = 4; nr = int(np.ceil(len(MK) / nc)); f, axs = plt.subplots(nr, nc, figsize=(nc * 2.0, nr * 2.05))
 for ax, (g, l) in zip(axs.ravel(), MK):
-    v = expr(g); i = np.argsort(v); pos = v[v > 0]; vmin = np.percentile(pos, 30); vmax = np.percentile(pos, 99)
-    ax.scatter(U[i, 0], U[i, 1], s=.12, c=np.where(v[i] < vmin, 0, v[i]), cmap=CM, vmin=0, vmax=vmax, lw=0, rasterized=True); base(ax)  # values below the 30th percentile of positive nuclei drawn as background
+    render_feature(ax, U, expr(g), EXT)  # kernel-smoothed expression over all nuclei
     ax.set_title(f'$\\it{{{g}}}$  ·  {l}', fontsize=7)
 for ax in axs.ravel()[len(MK):]: ax.axis('off')
 f.tight_layout(); f.savefig(f'{OUT}/H_marker_umaps.png', bbox_inches='tight'); f.savefig(f'{OUT}/H_marker_umaps.pdf', bbox_inches='tight'); plt.close(f)
@@ -72,15 +72,12 @@ for s_ in st: ax.scatter([], [], s=16, color=scol[s_], label=s_)
 ax.legend(fontsize=6, frameon=False, markerscale=1, loc='lower left', ncol=2); ax.set_title('Source study (integrated)', fontsize=8)
 f.savefig(f'{OUT}/J_umap_study.png', bbox_inches='tight'); f.savefig(f'{OUT}/J_umap_study.pdf', bbox_inches='tight'); plt.close(f)
 # ---- 5: subclass and source study side by side on one canvas (same size and limits)
-f, (a1, a2) = plt.subplots(1, 2, figsize=(10.4, 5.6), gridspec_kw=dict(wspace=.04))
-a1.scatter(U[o, 0], U[o, 1], s=.22, c=[PAL[x] for x in sub[o]], lw=0, rasterized=True); base(a1)
-for k in ORDER:
-    m = sub == k; a1.text(np.median(U[m, 0]), np.median(U[m, 1]), k, ha='center', va='center', fontsize=6.3, fontweight='bold',
-                          bbox=dict(boxstyle='round,pad=.15', fc='white', ec='none', alpha=.75))
-a2.scatter(U[o, 0], U[o, 1], s=.22, c=[scol[x] for x in study[o]], lw=0, rasterized=True); base(a2)
+f, (a1, a2) = plt.subplots(1, 2, figsize=(10.4, 5.5), gridspec_kw=dict(wspace=.02))
+render_categories(a1, U, sub, PAL, EXT); outline_categories(a1, U, sub, PAL, EXT); label_categories(a1, U, sub, ORDER, EXT, fontsize=6.3); axis_key(a1, EXT)
+render_categories(a2, U, study, scol, EXT, gamma=.5)
 a1.set_title('Subclass', fontsize=9, fontweight='bold'); a2.set_title('Source study', fontsize=9, fontweight='bold')
 hh = [plt.Line2D([], [], ls='', marker='o', ms=4, color=scol[s_]) for s_ in st]
-f.legend(hh, st, loc='lower center', ncol=9, fontsize=6.3, frameon=False, handletextpad=.1, columnspacing=1.0, bbox_to_anchor=(.5, .01))
+f.legend(hh, st, loc='lower center', ncol=9, fontsize=6.3, frameon=False, handletextpad=.1, columnspacing=1.0, bbox_to_anchor=(.5, .0))
 f.text(.5, .955, f'{len(sub):,} nuclei · 22 subclasses · 9 studies', ha='center', fontsize=9)
 f.savefig(f'{OUT}/K_umap_subclass_study.png', dpi=220, bbox_inches='tight', pad_inches=.08); f.savefig(f'{OUT}/K_umap_subclass_study.pdf', bbox_inches='tight', pad_inches=.08); plt.close(f)
 print('markers', genes)
