@@ -50,18 +50,18 @@ def label_categories(ax, U, cats, keys=None, ext=None, fontsize=6.5, color='#1a1
 
 FEAT = LinearSegmentedColormap.from_list('feat', ['#f3f1ec', '#fbd28b', '#f28c38', '#c8361b', '#5b0f0a'])
 
-def render_feature(ax, U, v, ext=None, res=500, sigma=2.2, cmap=FEAT, base='#e7e9ee', vmax_q=99.5, U_bg=None, vmax=None):
-    """U_bg: all cells, drawn as the grey base (e.g. when U is one group); vmax: fixed colour ceiling to compare panels."""
+def render_feature(ax, U, v, ext=None, res=500, sigma=2.2, cmap=FEAT, base='#e7e9ee', vmax_q=99.5, U_bg=None, vmax=None, weight_density=True, min_cells=0.0):
+    """U_bg: all cells, drawn as the grey base (e.g. when U is one group); vmax: fixed colour ceiling to compare panels;
+    weight_density=False keeps the smoothed mean in the units of v (no fading of sparse regions); min_cells: smoothed cells per pixel needed to colour it."""
     ext = ext or extent_of(U if U_bg is None else U_bg); ix, iy = _bins(U, ext, res)
     N = np.zeros((res, res)); np.add.at(N, (iy, ix), 1); W = np.zeros((res, res)); np.add.at(W, (iy, ix), v)
-    Ns = gaussian_filter(N, sigma); Ws = gaussian_filter(W, sigma); occ = gaussian_filter(N, 1.0) > 0.02
-    if U_bg is not None:
-        bx, by = _bins(U_bg, ext, res); B = np.zeros((res, res)); np.add.at(B, (by, bx), 1); occ_bg = gaussian_filter(B, 1.0) > 0.02
-    else: occ_bg = occ
+    Ns = gaussian_filter(N, sigma); Ws = gaussian_filter(W, sigma); occ = (gaussian_filter(N, 1.0) > 0.02) & (Ns > min_cells)
+    rb = max(res * 3, 360); ub = U if U_bg is None else U_bg; bx, by = _bins(ub, ext, rb); B = np.zeros((rb, rb)); np.add.at(B, (by, bx), 1)
+    occ_bg = gaussian_filter(B, 1.2) > 0.02  # grey base drawn at a finer grid than the expression layer
     with np.errstate(invalid='ignore', divide='ignore'): mean = np.where(Ns > 1e-6, Ws / np.maximum(Ns, 1e-12), 0)  # smoothed mean expression
-    d = (mean * np.clip(Ns / np.percentile(Ns[occ], 60), 0, 1) ** 0.3) if occ.any() else mean
+    d = mean if not weight_density else ((mean * np.clip(Ns / np.percentile(Ns[occ], 60), 0, 1) ** 0.3) if occ.any() else mean)
     if vmax is None: vmax = np.percentile(d[occ], vmax_q) if occ.any() else 1
-    ax.imshow(np.dstack([np.ones((res, res, 1)) * np.array(to_rgb(base)), occ_bg[..., None] * 0.9]), origin='lower', extent=ext, zorder=0)
+    ax.imshow(np.dstack([np.ones((rb, rb, 1)) * np.array(to_rgb(base)), occ_bg[..., None] * 0.9]), origin='lower', extent=ext, zorder=0, interpolation='bilinear')
     rgba = cmap(np.clip(d / max(vmax, 1e-9), 0, 1)); rgba[..., 3] = occ * np.clip(d / max(vmax, 1e-9) * 3, 0, 1)
     ax.imshow(rgba, origin='lower', extent=ext, interpolation='bilinear', zorder=1)
     ax.set_xlim(ext[0], ext[1]); ax.set_ylim(ext[2], ext[3]); ax.set_aspect('equal'); ax.axis('off'); return ext
@@ -70,3 +70,8 @@ def axis_key(ax, ext, frac=0.12, label=('UMAP 1', 'UMAP 2'), color='#555555', fs
     x0, y0 = ext[0] + (ext[1] - ext[0]) * 0.02, ext[2] + (ext[3] - ext[2]) * 0.02; L = (ext[1] - ext[0]) * frac
     for dx, dy in [(L, 0), (0, L)]: ax.annotate('', xy=(x0 + dx, y0 + dy), xytext=(x0, y0), arrowprops=dict(arrowstyle='-|>', lw=.6, color=color, mutation_scale=5), zorder=5)
     ax.text(x0 + L / 2, y0 - L * .12, label[0], ha='center', va='top', fontsize=fs, color=color); ax.text(x0 - L * .12, y0 + L / 2, label[1], ha='right', va='center', rotation=90, fontsize=fs, color=color)
+
+def render_highlight(ax, U, flag, color, ext, res=300, bg='#c9ced6', fg_floor=0.55):
+    """All cells as a grey density, the flagged cells as a coloured density on top."""
+    render_categories(ax, U, np.full(len(U), 'all'), {'all': bg}, ext, res=res, floor=0.18, gamma=0.7)
+    if flag.any(): render_categories(ax, U[flag], np.full(flag.sum(), 'on'), {'on': color}, ext, res=res, floor=fg_floor, gamma=0.4, spread=0.9)
