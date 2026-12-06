@@ -1,4 +1,4 @@
-"""Overview figure of the atlas: UMAP by subclass, canonical markers on the UMAP, data-driven marker dot plot, UMAP by study."""
+"""Overview figures of the atlas: UMAP by subclass and by source study (also side by side), canonical markers on the UMAP, data-driven marker dot plot."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from config import ROOT  # data root, see config.py
 import warnings, numpy as np, pandas as pd, anndata as ad, scanpy as sc, scipy.sparse as sp, matplotlib as mpl
 mpl.use('Agg'); import matplotlib.pyplot as plt
@@ -71,4 +71,16 @@ f, ax = plt.subplots(figsize=(5.2, 5.2)); ax.scatter(U[o, 0], U[o, 1], s=.25, c=
 for s_ in st: ax.scatter([], [], s=16, color=scol[s_], label=s_)
 ax.legend(fontsize=6, frameon=False, markerscale=1, loc='lower left', ncol=2); ax.set_title('Source study (integrated)', fontsize=8)
 f.savefig(f'{OUT}/J_umap_study.png', bbox_inches='tight'); f.savefig(f'{OUT}/J_umap_study.pdf', bbox_inches='tight'); plt.close(f)
+# ---- 5: subclass and source study side by side on one canvas (same size and limits)
+f, (a1, a2) = plt.subplots(1, 2, figsize=(10.4, 5.6), gridspec_kw=dict(wspace=.04))
+a1.scatter(U[o, 0], U[o, 1], s=.22, c=[PAL[x] for x in sub[o]], lw=0, rasterized=True); base(a1)
+for k in ORDER:
+    m = sub == k; a1.text(np.median(U[m, 0]), np.median(U[m, 1]), k, ha='center', va='center', fontsize=6.3, fontweight='bold',
+                          bbox=dict(boxstyle='round,pad=.15', fc='white', ec='none', alpha=.75))
+a2.scatter(U[o, 0], U[o, 1], s=.22, c=[scol[x] for x in study[o]], lw=0, rasterized=True); base(a2)
+a1.set_title('Subclass', fontsize=9, fontweight='bold'); a2.set_title('Source study', fontsize=9, fontweight='bold')
+hh = [plt.Line2D([], [], ls='', marker='o', ms=4, color=scol[s_]) for s_ in st]
+f.legend(hh, st, loc='lower center', ncol=9, fontsize=6.3, frameon=False, handletextpad=.1, columnspacing=1.0, bbox_to_anchor=(.5, .01))
+f.text(.5, .955, f'{len(sub):,} nuclei · 22 subclasses · 9 studies', ha='center', fontsize=9)
+f.savefig(f'{OUT}/K_umap_subclass_study.png', dpi=220, bbox_inches='tight', pad_inches=.08); f.savefig(f'{OUT}/K_umap_subclass_study.pdf', bbox_inches='tight', pad_inches=.08); plt.close(f)
 print('markers', genes)
